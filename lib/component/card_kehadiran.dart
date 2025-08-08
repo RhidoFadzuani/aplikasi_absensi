@@ -84,7 +84,7 @@ class RecordKehadiranCard extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                _buildTimeItem('Datang', datangTime),
+                _buildTimeItem('Datang' , datangTime),
                 const SizedBox(width: 12),
                 _buildTimeItem('Pulang', pulangTime),
               ],

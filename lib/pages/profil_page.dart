@@ -2,17 +2,34 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:get/get.dart';
+import 'package:aplikasi_absensi/models/model_profile.dart';
 
-class ProfileScreen extends StatelessWidget {
+
+
+// ignore: must_be_immutable
+class ProfileScreen extends StatefulWidget {
   final currentuser = Supabase.instance.client.auth.currentUser;
   final String avatarPath = 'assets/logo.png';
   final String name = 'Aly Rhido Fazuani';
   final String kelas = 'XII – RPL 1';
   final String tanggalLahir = '25/05/2002';
   final String nomorHp = '+62 81–214–189–789';
+  late Future<Profile> futureProfile;
 
-  ProfileScreen({super.key});
+  ProfileScreen({super.key}); // Corrected constructor
 
+  @override
+  State<ProfileScreen> createState() => _ProfileScreenState();
+}
+
+class _ProfileScreenState extends State<ProfileScreen> {
+  late Future<Profile> futureProfile;
+
+  @override
+  void initState() {
+    super.initState();
+    futureProfile = fetchProfile(); // Call fetchProfile here
+  }
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -24,11 +41,11 @@ class ProfileScreen extends StatelessWidget {
               SizedBox(height: 20),
               CircleAvatar(
                 radius: 50,
-                backgroundImage: AssetImage(avatarPath),
+                backgroundImage: AssetImage(widget.avatarPath),
               ),
               SizedBox(height: 16),
               Text(
-                name,
+                widget.name,
                 style: GoogleFonts.plusJakartaSans(
                   fontSize: 20,
                   fontWeight: FontWeight.bold,
@@ -36,7 +53,7 @@ class ProfileScreen extends StatelessWidget {
               ),
               SizedBox(height: 4),
               Text(
-                kelas,
+                widget.kelas,
                 style: GoogleFonts.plusJakartaSans(
                   fontSize: 14,
                   color: Colors.grey[700],
@@ -47,18 +64,18 @@ class ProfileScreen extends StatelessWidget {
               Expanded(
                 child: ListView(
                   children: [
-                    _buildReadOnlyField(label: 'Username', value: name),
+                    _buildReadOnlyField(label: 'Username', value: widget.name),
                     SizedBox(height: 16),
-                    _buildReadOnlyField(label: 'Kelas', value: kelas),
+                    _buildReadOnlyField(label: 'Kelas', value: widget.kelas),
                     SizedBox(height: 16),
                     _buildReadOnlyField(
                         label: 'Email',
-                        value: currentuser?.email ?? '-'),
+                        value: widget.currentuser?.email ?? '-'),
                     SizedBox(height: 16),
                     _buildReadOnlyField(
-                        label: 'Tanggal Lahir', value: tanggalLahir),
+                        label: 'Tanggal Lahir', value: widget.tanggalLahir),
                     SizedBox(height: 16),
-                    _buildReadOnlyField(label: 'Nomor HP', value: nomorHp),
+                    _buildReadOnlyField(label: 'Nomor HP', value: widget.nomorHp),
                   ],
                 ),
               ),

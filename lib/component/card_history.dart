@@ -55,11 +55,23 @@ class _StatsCard extends StatelessWidget {
                     centerSpaceRadius: 20,
                     sections: [
                       PieChartSectionData(
-                          value: hadir.toDouble(), radius: 24, color: Colors.blue),
+                        value: hadir.toDouble(),
+                        radius: 24,
+                        color: Colors.blue,
+                        title: '', // hilangkan angka
+                      ),
                       PieChartSectionData(
-                          value: tidakHadir.toDouble(), radius: 24, color: Colors.red),
+                        value: tidakHadir.toDouble(),
+                        radius: 24,
+                        color: Colors.red,
+                        title: '',
+                      ),
                       PieChartSectionData(
-                          value: terlambat.toDouble(), radius: 24, color: Colors.orange),
+                        value: terlambat.toDouble(),
+                        radius: 24,
+                        color: Colors.orange,
+                        title: '',
+                      ),
                     ],
                   ),
                 ),
@@ -109,7 +121,7 @@ class _LegendItem extends StatelessWidget {
           Container(width: 12, height: 12, color: color),
           const SizedBox(width: 6),
           Text(
-            '$label: \$count',
+            '$label: $count', // tampilkan jumlah di sebelah kotak
             style: GoogleFonts.plusJakartaSans(fontSize: 14),
           ),
         ],

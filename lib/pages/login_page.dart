@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import '/conttrolers/auth_controller.dart';
+import '/controllers/auth_controller.dart';
 
 // ignore: use_key_in_widget_constructors
 class LoginPage extends StatelessWidget {
@@ -87,7 +87,7 @@ class LoginPage extends StatelessWidget {
                   child: ElevatedButton(
                     onPressed: () {
                       controller.signIn();
-                      Get.offNamed('/');
+                      
               
                     },
                     style: ElevatedButton.styleFrom(

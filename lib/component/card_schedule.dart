@@ -82,7 +82,7 @@ class PKLScheduleCard extends StatelessWidget {
                     ),
                   ],
                 ),
-               SizedBox(width: 60),
+               SizedBox(width: 20),
                 // Item Pulang
                 Row(
                   children: [

@@ -49,7 +49,7 @@ class TimeCard extends StatelessWidget {
             Text(
               time,
               style: const TextStyle(
-                fontSize: 64,
+                fontSize: 54,
                 fontWeight: FontWeight.bold,
                 height: 1,
               ),

@@ -3,7 +3,9 @@
 import 'package:flutter/material.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:aplikasi_absensi/component/card_schedule.dart';
+// import 'package:aplikasi_absensi/component/card_approve.dart';
 import 'package:google_fonts/google_fonts.dart';
+
 
 class HistoryScreen extends StatelessWidget {
   // Contoh data riwayat
@@ -35,13 +37,25 @@ class HistoryScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
+        
         child: Padding(
           padding: const EdgeInsets.all(16),
           child: Column(
             children: [
-              PKLScheduleCard(),       
-              const SizedBox(height: 16),
-            
+              PKLScheduleCard(),  
+              // ApprovalKehadiranCard(
+              //   nama: 'Aly Rhido Fazuani',
+              //   kelas: 'XII RPL 1',
+              //   tanggalLahir: '01 Januari 2006',
+              //   nomor: '1234567890',
+              //   onApprove: () {
+              //     // Aksi ketika tombol approve ditekan
+              //   },
+              //   onReject: () {
+              //     // Aksi ketika tombol reject ditekan
+              //   },
+              // ),  
+              const SizedBox(height: 1),
               _buildStatsCard(),
                 Card(
               shape: RoundedRectangleBorder(
@@ -105,9 +119,9 @@ class HistoryScreen extends StatelessWidget {
                     sectionsSpace: 2,
                     centerSpaceRadius: 20,
                     sections: [
-                      PieChartSectionData(value: 45, radius: 24, color: Colors.blue),
-                      PieChartSectionData(value:  3, radius: 24, color: Colors.red),
-                      PieChartSectionData(value:  2, radius: 24, color: Colors.orange),
+                      PieChartSectionData(value: 45, radius: 24, color: Colors.blue,title: ''),
+                      PieChartSectionData(value:  3, radius: 24, color: Colors.red,title: ''),
+                      PieChartSectionData(value:  2, radius: 24, color: Colors.orange,title: ''),
                     ],
                   ),
                 ),
@@ -118,9 +132,9 @@ class HistoryScreen extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    _buildLegend(Colors.blue, 'Hadir'),
-                    _buildLegend(Colors.red, 'Tidak Hadir'),
-                    _buildLegend(Colors.orange, 'Terlambat'),
+                    _buildLegend(Colors.blue, 'Hadir' ' : 45'),
+                    _buildLegend(Colors.red, 'Tidak Hadir'' : 45'),
+                    _buildLegend(Colors.orange, 'Terlambat'' : 45'),
                   ],
                 ),
               ),
@@ -139,7 +153,7 @@ class HistoryScreen extends StatelessWidget {
     ),
   );
 }
-
+  
 
   Widget _buildLegend(Color color, String label) {
     return Padding(
@@ -156,6 +170,7 @@ class HistoryScreen extends StatelessWidget {
 
   Widget _buildHistoryList() {
     return ListView.separated(
+      
       itemCount: records.length,
       separatorBuilder: (_, __) => const SizedBox(height: 12),
       itemBuilder: (context, index) {
@@ -207,10 +222,12 @@ class HistoryScreen extends StatelessWidget {
                 Text('Jl. Arief rahman Hakim Nomor 01, Ciga…',
                     style: GoogleFonts.plusJakartaSans(
                         fontSize: 11, color: Colors.grey[600])),
+                        
               ],
             ),
           ),
         );
+        
       },
     );
   }
